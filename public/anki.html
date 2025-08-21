@@ -26,7 +26,9 @@
         }
 
         .header {
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 30px;
             color: white;
         }
@@ -42,6 +44,18 @@
             opacity: 0.9;
         }
 
+        .account-bar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .account-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+        }
+
         .main-content {
             display: grid;
             grid-template-columns: 300px 1fr;
@@ -50,6 +64,10 @@
             border-radius: 15px;
             box-shadow: 0 20px 40px rgba(0,0,0,0.1);
             overflow: hidden;
+        }
+
+        .main-content.with-browser {
+            grid-template-columns: 300px 300px 1fr;
         }
 
         .sidebar {
@@ -62,6 +80,210 @@
             margin-bottom: 20px;
             color: #495057;
             font-size: 1.2rem;
+        }
+
+        .card-browser {
+            background: #f8f9fa;
+            padding: 30px;
+            border-right: 1px solid #e9ecef;
+            display: none;
+        }
+
+        .card-browser.active {
+            display: block;
+        }
+
+        .card-browser-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .browser-actions {
+            position: relative;
+        }
+
+        .kebab-btn {
+            background: none;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            padding: 6px 10px;
+            cursor: pointer;
+            color: #6c757d;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            right: 0;
+            top: 36px;
+            background: #fff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            min-width: 200px;
+            z-index: 10;
+            display: none;
+        }
+
+        .dropdown-menu.active { display: block; }
+
+        .dropdown-item {
+            padding: 10px 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f3f5;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-item:last-child { border-bottom: none; }
+
+        .dropdown-item:hover { background: #f8f9fa; }
+
+        .card-browser-header h3 {
+            color: #495057;
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        .close-browser {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #6c757d;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+            transition: color 0.3s ease;
+        }
+
+        .close-browser:hover {
+            color: #495057;
+        }
+
+        .browser-search {
+            margin-bottom: 20px;
+        }
+
+        .browser-search input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .browser-search input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .browser-filters {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 6px 12px;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: #007bff;
+            background: #f8f9ff;
+        }
+
+        .filter-btn.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .browser-card-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .browser-card-item {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .browser-card-item:hover {
+            border-color: #007bff;
+            box-shadow: 0 4px 12px rgba(0,123,255,0.15);
+        }
+
+        .browser-card-item.selected {
+            border-color: #007bff;
+            background: #f8f9ff;
+        }
+
+        .browser-card-front {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #495057;
+            font-size: 0.9rem;
+        }
+
+        .browser-card-back {
+            color: #6c757d;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .browser-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #6c757d;
+        }
+
+        .browser-card-type {
+            padding: 2px 6px;
+            background: #e9ecef;
+            border-radius: 4px;
+            font-size: 0.7rem;
+        }
+
+        .browser-card-type.image-occlusion {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .browser-stats {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .browser-stats .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .browser-stats .stat-value {
+            font-weight: 600;
+            color: #495057;
         }
 
         .deck-list {
@@ -77,6 +299,9 @@
             cursor: pointer;
             transition: all 0.3s ease;
             border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
         .deck-item:hover {
@@ -93,6 +318,18 @@
             font-weight: 600;
             margin-bottom: 5px;
         }
+        .deck-kebab {
+            background: none;
+            border: none;
+            color: #6c757d;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 6px;
+        }
+
+        .deck-kebab:hover { background: #f1f3f5; }
+
 
         .deck-item .deck-count {
             font-size: 0.9rem;
@@ -437,8 +674,18 @@
                 grid-template-columns: 1fr;
             }
             
+            .main-content.with-browser {
+                grid-template-columns: 1fr;
+            }
+            
             .sidebar {
                 order: 2;
+            }
+            
+            .card-browser {
+                order: 3;
+                border-right: none;
+                border-top: 1px solid #e9ecef;
             }
             
             .content-area {
@@ -459,23 +706,69 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1><i class="fas fa-brain"></i> Anki Clone</h1>
-            <p>Master spaced repetition learning with the SM2 algorithm</p>
+            <div>
+                <h1><i class="fas fa-brain"></i> Anki Clone</h1>
+                <p>Master spaced repetition learning with the SM2 algorithm</p>
+            </div>
+            <div class="account-bar">
+                <span id="accountRole" class="account-badge">Guest</span>
+                <button class="btn btn-secondary" id="loginBtn" onclick="ankiApp.showLoginModal()">Login</button>
+                <button class="btn btn-secondary hidden" id="logoutBtn" onclick="ankiApp.logout()">Logout</button>
+            </div>
         </div>
 
-        <div class="main-content">
+        <div class="main-content" id="mainContentContainer">
             <div class="sidebar">
                 <h3><i class="fas fa-layer-group"></i> Decks</h3>
                 <ul class="deck-list" id="deckList">
                     <!-- Decks will be populated here -->
                 </ul>
-                <button class="add-deck-btn" onclick="showAddDeckModal()">
+                <button class="add-deck-btn" id="addDeckButton" onclick="showAddDeckModal()">
                     <i class="fas fa-plus"></i> Add Deck
                 </button>
 
                 <h3 style="margin-top: 30px;"><i class="fas fa-chart-bar"></i> Statistics</h3>
                 <div class="stats-grid" id="statsGrid">
                     <!-- Stats will be populated here -->
+                </div>
+            </div>
+
+            <div class="card-browser" id="cardBrowser">
+                <div class="card-browser-header">
+                    <h3><i class="fas fa-search"></i> Card Browser</h3>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <div class="browser-actions">
+                            <button class="kebab-btn" onclick="ankiApp.toggleBrowserMenu(event)">⋯</button>
+                            <div id="browserDropdown" class="dropdown-menu">
+                                <div class="dropdown-item" onclick="ankiApp.selectAllInBrowser()">Select All</div>
+                                <div class="dropdown-item" onclick="ankiApp.toggleSelectionMode()">Select Cards</div>
+                                <div class="dropdown-item" onclick="ankiApp.bulkDeleteSelected()">Delete Selected</div>
+                                <div class="dropdown-item" onclick="ankiApp.bulkMoveSelected()">Move Selected to Deck</div>
+                            </div>
+                        </div>
+                        <button class="close-browser" onclick="ankiApp.closeCardBrowser()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="browser-search">
+                    <input type="text" id="browserSearch" placeholder="Search cards..." oninput="ankiApp.filterCards()">
+                </div>
+                
+                <div class="browser-filters">
+                    <button class="filter-btn active" data-filter="all" onclick="ankiApp.setFilter('all')">All</button>
+                    <button class="filter-btn" data-filter="due" onclick="ankiApp.setFilter('due')">Due</button>
+                    <button class="filter-btn" data-filter="new" onclick="ankiApp.setFilter('new')">New</button>
+                    <button class="filter-btn" data-filter="image-occlusion" onclick="ankiApp.setFilter('image-occlusion')">Image</button>
+                </div>
+                
+                <div class="browser-card-list" id="browserCardList">
+                    <!-- Cards will be populated here -->
+                </div>
+                
+                <div class="browser-stats" id="browserStats">
+                    <!-- Browser stats will be populated here -->
                 </div>
             </div>
 
@@ -495,6 +788,29 @@
     </div>
 
     <!-- Add Deck Modal -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login</h3>
+                <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                <div style="text-align: right;">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('loginModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
     <div id="addDeckModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -585,6 +901,115 @@
                 <div style="text-align: right;">
                     <button type="button" class="btn btn-secondary" onclick="closeModal('addCardModal')">Cancel</button>
                     <button type="submit" class="btn btn-primary">Create Card</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Deck Options Modal -->
+    <div id="deckOptionsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Deck Options</h3>
+                <span class="close" onclick="closeModal('deckOptionsModal')">&times;</span>
+            </div>
+            <form id="deckOptionsForm">
+                <div class="form-group">
+                    <label for="deckOptionsName">Deck Name</label>
+                    <input type="text" id="deckOptionsName" required>
+                </div>
+                <div class="form-group">
+                    <label for="deckOptionsDescription">Description</label>
+                    <textarea id="deckOptionsDescription" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newCardsPerDay">New cards per day</label>
+                        <input type="number" id="newCardsPerDay" min="0" value="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="maxReviewsPerDay">Maximum reviews per day</label>
+                        <input type="number" id="maxReviewsPerDay" min="0" value="200">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="learningStepsMinutes">Steps (minutes, comma-separated)</label>
+                        <input type="text" id="learningStepsMinutes" placeholder="25,1440">
+                    </div>
+                    <div class="form-group">
+                        <label for="graduatingIntervalDays">Graduating interval (days)</label>
+                        <input type="number" id="graduatingIntervalDays" min="1" value="3">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="easyIntervalDays">Easy interval (days)</label>
+                        <input type="number" id="easyIntervalDays" min="1" value="4">
+                    </div>
+                    <div class="form-group">
+                        <label for="startingEasePercent">Starting ease (%)</label>
+                        <input type="number" id="startingEasePercent" min="130" value="250">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="newOrder">New card order</label>
+                    <select id="newOrder">
+                        <option value="added">Order added</option>
+                        <option value="random">Random</option>
+                    </select>
+                </div>
+                <hr style="margin: 16px 0; border: none; border-top: 1px solid #e9ecef;">
+                <h4 style="margin-bottom: 8px; color:#495057;">Reviews</h4>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="easyBonusPercent">Easy bonus (%)</label>
+                        <input type="number" id="easyBonusPercent" min="50" value="150">
+                    </div>
+                    <div class="form-group">
+                        <label for="hardIntervalPercent">Hard interval (%)</label>
+                        <input type="number" id="hardIntervalPercent" min="80" value="120">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="intervalModifierPercent">Interval modifier (%)</label>
+                        <input type="number" id="intervalModifierPercent" min="50" value="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="maximumIntervalDays">Maximum interval (days)</label>
+                        <input type="number" id="maximumIntervalDays" min="1" value="36500">
+                    </div>
+                </div>
+                <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+                    <input type="checkbox" id="buryRelatedReviews" checked>
+                    <label for="buryRelatedReviews" style="margin:0;">Bury related reviews</label>
+                </div>
+                <hr style="margin: 16px 0; border: none; border-top: 1px solid #e9ecef;">
+                <h4 style="margin-bottom: 8px; color:#495057;">Lapses</h4>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lapseStepsMinutes">Steps (minutes, comma-separated)</label>
+                        <input type="text" id="lapseStepsMinutes" placeholder="1440" value="1440">
+                    </div>
+                    <div class="form-group">
+                        <label for="newIntervalPercent">New interval (%)</label>
+                        <input type="number" id="newIntervalPercent" min="0" max="100" value="20">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="minimumIntervalDays">Minimum interval (days)</label>
+                        <input type="number" id="minimumIntervalDays" min="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="leechThreshold">Leech threshold (lapses)</label>
+                        <input type="number" id="leechThreshold" min="1" value="4">
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('deckOptionsModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
                 </div>
             </form>
         </div>
